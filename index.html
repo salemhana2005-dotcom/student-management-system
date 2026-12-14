@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سجلّ الجامعة</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🎓 سجلّ الجامعة</h1>
+  <div class="roles">
+    <button id="btnAdmin" class="active">الإدارة</button>
+    <button id="btnTeacher">الأستاذ</button>
+  </div>
+</header>
+
+<main>
+  <section id="adminPanel" class="card">
+    <h2>إضافة طالب جديد</h2>
+    <div class="row">
+      <input id="stName" placeholder="الاسم (مثال: Ahmed)">
+      <input id="stEmail" type="email" placeholder="البريد الإلكتروني (ahmed@gmail.com)" dir="ltr">
+      <button id="addStudent">Add Student</button>
+    </div>
+    <h2>إضافة مادة</h2>
+    <div class="row">
+      <input id="subName" placeholder="اسم المادة">
+      <button id="addSubject">إضافة المادة</button>
+    </div>
+  </section>
+
+  <section id="teacherPanel" class="card hidden">
+    <h2>تسجيل علامة</h2>
+    <div class="row">
+      <select id="gStudent"></select>
+      <select id="gSubject"></select>
+      <input id="gMark" type="number" min="0" max="20" step="0.25" placeholder="العلامة /20">
+      <button id="saveMark">حفظ العلامة</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>قائمة الطلبة</h2>
+    <input id="search" class="search" placeholder="🔍 ابحث بالاسم أو البريد الإلكتروني">
+    <p id="msg" class="msg"></p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>الاسم</th><th>البريد</th><th>العلامات</th><th>المعدل</th><th class="adminOnly"></th></tr></thead>
+        <tbody id="list"></tbody>
+      </table>
+    </div>
+    <p id="empty" class="empty">لا يوجد طلبة بعد.</p>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
